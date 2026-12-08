@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전수빈 | Subin Jeon</title>
+  <meta name="description" content="Network Engineer · Security Researcher · CTF Player 전수빈의 포트폴리오" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/index.min.css" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-2: #0f1a2e;
+      --card: #121f36;
+      --line: #1f3050;
+      --text: #e6edf7;
+      --muted: #8a9bb8;
+      --accent: #5bc8fa;
+      --accent-2: #86a8e7;
+      --gold: #f5c76b;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 18, 32, 0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--accent); }
+    .logo span { color: var(--muted); }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -40% -20% auto auto; width: 620px; height: 620px;
+      background: radial-gradient(circle, rgba(91,200,250,0.16), transparent 65%);
+      pointer-events: none;
+    }
+    .prompt { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-bottom: 18px; }
+    .prompt .cursor { display: inline-block; width: 8px; height: 16px; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { margin-top: 18px; font-size: 18px; color: var(--muted); max-width: 600px; }
+    .roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .chip {
+      font-family: var(--mono); font-size: 12.5px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg-2); color: var(--text);
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600;
+      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+      transition: border-color .2s, transform .2s;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .btn.primary { background: var(--accent); color: #06121f; border-color: var(--accent); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* SECTIONS */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 28px; }
+    .sec-head .num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+    .sec-head h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+
+    /* TIMELINE */
+    .timeline { list-style: none; position: relative; }
+    .timeline li {
+      display: grid; grid-template-columns: 150px 1fr; gap: 20px;
+      padding: 14px 0; border-bottom: 1px dashed var(--line);
+    }
+    .timeline li:last-child { border-bottom: none; }
+    .date { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 2px; }
+    .item-title { font-weight: 600; font-size: 16px; }
+    .item-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .now {
+      display: inline-block; font-family: var(--mono); font-size: 11px; color: #06121f;
+      background: var(--accent); padding: 1px 7px; border-radius: 4px; margin-left: 8px; vertical-align: 2px;
+    }
+    .item-title a { border-bottom: 1px solid rgba(91,200,250,0.4); }
+    .item-title a:hover { color: var(--accent); }
+
+    /* AWARDS */
+    .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .award {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+      transition: border-color .2s;
+    }
+    .award:hover { border-color: var(--accent-2); }
+    .award .rank { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--gold); }
+    .award h3 { font-size: 16px; font-weight: 700; margin: 6px 0 4px; }
+    .award .team { font-size: 13.5px; color: var(--muted); }
+    .award .note { font-size: 13px; color: var(--muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .award .note a { color: var(--accent); }
+
+    /* TALKS */
+    .talks { display: grid; gap: 14px; }
+    .talk {
+      display: flex; gap: 18px; align-items: flex-start;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+    }
+    .talk .when { font-family: var(--mono); font-size: 13px; color: var(--accent); white-space: nowrap; padding-top: 2px; }
+    .talk h3 { font-size: 16px; font-weight: 700; }
+    .talk p { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .talk a.more { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--accent); }
+
+    /* STACK */
+    .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .stack-group { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .stack-group h4 { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(91,200,250,0.1); color: var(--accent); }
+
+    /* CERTS */
+    .certs { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cert { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; min-width: 180px; }
+    .cert .date { display: block; }
+    .cert strong { font-size: 15px; }
+
+    footer { padding: 40px 0 60px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 13px; font-family: var(--mono); }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 64px 0 48px; }
+      .timeline li { grid-template-columns: 1fr; gap: 2px; }
+      .talk { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#" class="logo">subin<span>@</span>cooku222<span>:~$</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#career">Career</a>
+        <a href="#awards">Awards</a>
+        <a href="#talks">Talks</a>
+        <a href="#stack">Stack</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="about">
+    <div class="wrap">
+      <div class="prompt">$ whoami <span class="cursor"></span></div>
+      <h1>안녕하세요,<br /><span class="grad">전수빈</span>입니다.</h1>
+      <p class="lead">네트워크와 보안 사이에서 일하는 Network Engineer입니다. CTF 팀을 이끌며 웹과 암호 분야를 파고들고, 배운 것을 블로그와 컨퍼런스에서 나누고 있습니다.</p>
+      <div class="roles">
+        <span class="chip">Network Engineer @ 아이티컨버스</span>
+        <span class="chip">CTF · Web / Crypto</span>
+        <span class="chip">Bug Bounty</span>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://cookusuniverse.tistory.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Tistory 블로그
+        </a>
+        <a class="btn" href="https://github.com/cooku222" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/%EC%88%98%EB%B9%88-%EC%A0%84-759557252" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="mailto:aftermatter0901@daum.net">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          aftermatter0901@daum.net
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="career">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">01</span><h2>Career</h2></div>
+        <ul class="timeline">
+          <li>
+            <span class="date">2026.07 — 현재</span>
+            <div><div class="item-title">아이티컨버스 <span class="now">NOW</span></div><div class="item-sub">Network Engineer</div></div>
+          </li>
+          <li>
+            <span class="date">2026.01 — 2026.06</span>
+            <div><div class="item-title">퍼블릭에이아이</div><div class="item-sub">기술개발팀 · Software Engineer 인턴</div></div>
+          </li>
+          <li>
+            <span class="date">2025.07 — 2025.10</span>
+            <div><div class="item-title">엔키화이트햇</div><div class="item-sub">교육훈련팀 · Education Operator 인턴</div></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="awards">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">02</span><h2>Awards &amp; CTFs</h2></div>
+        <div class="awards">
+          <div class="award">
+            <div class="rank">🥈 2위</div>
+            <h3>2026 HITCON</h3>
+            <div class="team">Team RubiyaLab</div>
+          </div>
+          <div class="award">
+            <div class="rank">🏆 대상</div>
+            <h3>2025 Cyber Security Contest</h3>
+            <div class="team">논문 부문</div>
+            <div class="note"><a href="https://github.com/Cyber-Security-Contest/Kyber-Split" target="_blank" rel="noopener">Kyber-Split Repository →</a></div>
+          </div>
+          <div class="award">
+            <div class="rank">4위</div>
+            <h3>2025 DEFCON Red Team Village</h3>
+            <div class="team">Team ENKI_WHITEHAT</div>
+            <div class="note">회사 소속(Odin)으로 참여</div>
+          </div>
+          <div class="award">
+            <div class="rank">본선 진출 · 팀장</div>
+            <h3>2025 Hacksium in Busan</h3>
+            <div class="team">동남권 해킹방어대회 · Team 우리빼고다뚫림</div>
+            <div class="note">출제사 인턴 입사로 본선 불참</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="talks">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">03</span><h2>Talks</h2></div>
+        <div class="talks">
+          <div class="talk">
+            <span class="when">2026.11</span>
+            <div>
+              <h3>VPN과 IPSec</h3>
+              <p>HSPACE 세미나</p>
+            </div>
+          </div>
+          <div class="talk">
+            <span class="when">2025.12</span>
+            <div>
+              <h3>버그바운티 초보자인 내가 한 달 동안 실제로 한 것들</h3>
+              <p>제9회 HolyShield 2025 Conference</p>
+              <a class="more" href="https://holyshield2025.com/conference/sessions/13" target="_blank" rel="noopener">세션 보기 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">04</span><h2>Experience</h2></div>
+        <ul class="timeline">
+          <li>
+            <span class="date">2026.09</span>
+            <div><div class="item-title">2026 APEX 훈련 Grey Team 참가</div><div class="item-sub">국가정보원 × 국가보안기술연구소</div></div>
+          </li>
+          <li>
+            <span class="date">2026.03 — 현재</span>
+            <div><div class="item-title">RubiyaLab 소그룹 바다거인 Lead</div><div class="item-sub">CTF Team</div></div>
+          </li>
+          <li>
+            <span class="date">2025.05 — 현재</span>
+            <div><div class="item-title"><a href="https://rubiyalab.team" target="_blank" rel="noopener">RubiyaLab</a> 멤버</div><div class="item-sub">CTF Team</div></div>
+          </li>
+          <li>
+            <span class="date">2025.03 — 2027.03</span>
+            <div><div class="item-title">DKU_Aegis CTF Team Lead</div><div class="item-sub">CTF Team</div></div>
+          </li>
+          <li>
+            <span class="date">2024.09 — 2026.08</span>
+            <div><div class="item-title">단국대학교 개발 &amp; 보안 동아리 Aegis</div><div class="item-sub">회원</div></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">05</span><h2>Education &amp; Certificates</h2></div>
+        <ul class="timeline" style="margin-bottom:28px">
+          <li>
+            <span class="date">2020.03 — 2026.08</span>
+            <div><div class="item-title">단국대학교 물리학과 &amp; 사이버보안학과 (졸업)</div><div class="item-sub">GPA 3.47 / 4.5</div></div>
+          </li>
+        </ul>
+        <div class="certs">
+          <div class="cert"><span class="date">2025.12</span><strong>정보처리기사</strong></div>
+          <div class="cert"><span class="date">2026.01</span><strong>TOEIC Speaking IM3</strong></div>
+          <div class="cert"><span class="date">2024.04</span><strong>SQLD</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">06</span><h2>Tech Stack</h2></div>
+        <div class="stack">
+          <div class="stack-group"><h4>Network</h4><div class="tags"><span class="tag">Cisco L2/L3</span><span class="tag">Alteon</span></div></div>
+          <div class="stack-group"><h4>Security &amp; CTF</h4><div class="tags"><span class="tag">Web</span><span class="tag">Crypto</span><span class="tag">Burp Suite</span></div></div>
+          <div class="stack-group"><h4>Language</h4><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span></div></div>
+          <div class="stack-group"><h4>DevSecOps</h4><div class="tags"><span class="tag">Kubernetes</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Subin Jeon · cooku222.github.io</div>
+  </footer>
+
+</body>
+</html>
