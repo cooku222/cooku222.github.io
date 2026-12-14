@@ -1,13 +1,13 @@
     :root {
-      --bg: #0b1220;
-      --bg-2: #0f1a2e;
-      --card: #121f36;
-      --line: #1f3050;
-      --text: #e6edf7;
-      --muted: #8a9bb8;
-      --accent: #5bc8fa;
-      --accent-2: #86a8e7;
-      --gold: #f5c76b;
+      --bg: #ffffff;
+      --bg-2: #f5f8fc;
+      --card: #ffffff;
+      --line: #dde5f0;
+      --text: #0f1a2e;
+      --muted: #5b6b85;
+      --accent: #0a7cc0;
+      --accent-2: #4a6fc2;
+      --gold: #a16207;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
