@@ -46,7 +46,7 @@
     .prompt { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-bottom: 18px; }
     .prompt .cursor { display: inline-block; width: 8px; height: 16px; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
-    .hero h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .hero h1 { font-size: clamp(34px, 5.7vw, 52px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
     .hero h1 .grad {
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text; background-clip: text; color: transparent;
